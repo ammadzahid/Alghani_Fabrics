@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al Ghani Fabrics Co. | Where Heritage Meets Excellence</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   TOKENS
+═══════════════════════════════════════════ */
+:root{
+  --gold:#C9A84C; --gold-l:#E8C97A; --gold-xl:#F5E2A8;
+  --navy:#0B1624; --navy-2:#142236; --navy-3:#1D3450;
+  --cream:#FAF7F0; --white:#fff;
+  --muted:#64748B; --dark:#111827;
+  --red:#EF4444; --green:#22C55E;
+
+  --r-xs:4px; --r-sm:8px; --r-md:12px;
+  --shadow-card:0 4px 24px rgba(0,0,0,.10);
+  --shadow-gold:0 8px 40px rgba(201,168,76,.25);
+
+  --nav-h:68px;
+  --pad-x:clamp(16px, 5vw, 80px);
+  --max-w:1200px;
+  --transition:.3s cubic-bezier(.4,0,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+button{cursor:pointer;border:none;background:none;font:inherit;}
+
+/* ═══════════════════════════════════════════
+   UTILITIES
+═══════════════════════════════════════════ */
+.container{max-width:var(--max-w);margin-inline:auto;padding-inline:var(--pad-x);}
+.tag{display:inline-block;font-size:.65rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);}
+.section-head{text-align:center;margin-bottom:clamp(40px,6vw,72px);}
+.section-head .tag{margin-bottom:14px;}
+.section-head h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.9rem);font-weight:900;line-height:1.15;margin-bottom:18px;}
+.divider{display:flex;align-items:center;justify-content:center;gap:10px;}
+.divider span{width:36px;height:1px;background:var(--gold);opacity:.5;}
+.divider i{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);display:inline-block;}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(201,168,76,.35);padding:7px 22px;font-size:.6rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--gold-l);}
+
+/* scrollbar */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--navy);}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:4px;}
+
+/* ═══════════════════════════════════════════
+   PROGRESS BAR
+═══════════════════════════════════════════ */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-xl));z-index:9999;transition:width .08s linear;box-shadow:0 0 8px rgba(201,168,76,.7);}
+
+/* ═══════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════ */
+nav{
+  position:fixed;top:2px;left:0;right:0;z-index:900;height:var(--nav-h);
+  display:flex;align-items:center;justify-content:space-between;
+  padding-inline:var(--pad-x);
+  background:rgba(11,22,36,.95);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(201,168,76,.18);
+  transition:background var(--transition);
+}
+.nav-logo{display:flex;flex-direction:column;gap:2px;cursor:pointer;}
+.nav-logo strong{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;color:var(--gold);letter-spacing:.04em;line-height:1;}
+.nav-logo span{font-family:'Cormorant Garamond',serif;font-size:.72rem;font-style:italic;color:rgba(255,255,255,.4);letter-spacing:.25em;}
+.nav-links{display:flex;align-items:center;gap:clamp(16px,2.5vw,36px);}
+.nav-links a{font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.65);transition:color var(--transition);position:relative;padding-bottom:3px;}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--gold);transition:width var(--transition);}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+.nav-cta{padding:8px 22px;background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy)!important;font-weight:700!important;font-size:.65rem!important;letter-spacing:.15em!important;transition:all var(--transition)!important;}
+.nav-cta::after{display:none!important;}
+.nav-cta:hover{box-shadow:var(--shadow-gold);transform:translateY(-1px);}
+
+/* Burger */
+.burger{display:none;flex-direction:column;gap:5px;padding:6px;cursor:pointer;}
+.burger span{display:block;width:22px;height:2px;background:var(--gold);border-radius:2px;transition:all var(--transition);}
+.burger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.burger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
+.burger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+
+/* Mobile drawer */
+.drawer{
+  display:none;position:fixed;top:var(--nav-h);left:0;right:0;
+  background:rgba(11,22,36,.98);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(201,168,76,.15);
+  padding:24px var(--pad-x) 32px;
+  flex-direction:column;gap:0;z-index:899;
+  transform:translateY(-6px);opacity:0;
+  transition:all var(--transition);pointer-events:none;
+}
+.drawer.open{transform:translateY(0);opacity:1;pointer-events:all;}
+.drawer a{display:block;color:rgba(255,255,255,.75);font-size:.8rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06);transition:color var(--transition);}
+.drawer a:last-child{border-bottom:none;}
+.drawer a:hover{color:var(--gold);}
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+#home{
+  min-height:100svh;position:relative;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--navy);overflow:hidden;
+  padding-top:var(--nav-h);
+}
+/* geometric fabric pattern */
+.hero-pattern{
+  position:absolute;inset:0;opacity:.03;
+  background-image:
+    repeating-linear-gradient(45deg,var(--gold) 0,var(--gold) 1px,transparent 0,transparent 40px),
+    repeating-linear-gradient(-45deg,var(--gold) 0,var(--gold) 1px,transparent 0,transparent 40px);
+}
+/* radial glows */
+.hero-glow{position:absolute;border-radius:50%;pointer-events:none;filter:blur(90px);}
+.g1{width:clamp(200px,40vw,520px);height:clamp(200px,40vw,520px);background:rgba(201,168,76,.1);top:-10%;right:-8%;animation:gfloat 9s ease-in-out infinite;}
+.g2{width:clamp(150px,30vw,380px);height:clamp(150px,30vw,380px);background:rgba(139,26,43,.12);bottom:5%;left:-5%;animation:gfloat 11s ease-in-out infinite reverse;}
+.g3{width:clamp(100px,20vw,260px);height:clamp(100px,20vw,260px);background:rgba(201,168,76,.07);top:40%;left:40%;animation:gfloat 13s ease-in-out infinite 2s;}
+@keyframes gfloat{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-28px) scale(1.04);}}
+
+.hero-inner{
+  position:relative;z-index:2;text-align:center;
+  padding:clamp(32px,6vw,80px) var(--pad-x) clamp(60px,10vw,120px);
+  max-width:900px;animation:fadeup .9s ease both;
+}
+@keyframes fadeup{from{opacity:0;transform:translateY(36px);}to{opacity:1;transform:translateY(0);}}
+
+.hero-inner .badge{margin-bottom:clamp(24px,4vw,40px);}
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.8rem,9vw,7rem);
+  font-weight:900;color:var(--white);line-height:1.0;
+  margin-bottom:12px;
+  text-shadow:0 4px 60px rgba(0,0,0,.5);
+}
+.hero-title .g{color:var(--gold);}
+.hero-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.1rem,3vw,1.75rem);
+  color:rgba(255,255,255,.55);font-style:italic;
+  letter-spacing:.12em;margin-bottom:clamp(28px,5vw,48px);
+}
+.hero-divider{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:clamp(24px,4vw,44px);}
+.hero-divider hr{width:clamp(40px,8vw,100px);border:none;height:1px;background:linear-gradient(90deg,transparent,var(--gold));}
+.hero-divider hr:last-child{background:linear-gradient(90deg,var(--gold),transparent);}
+.hero-divider small{color:var(--gold);font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;}
+.hero-body{
+  max-width:680px;margin:0 auto clamp(28px,5vw,48px);
+  color:rgba(255,255,255,.65);line-height:1.95;font-size:clamp(.82rem,1.5vw,.95rem);font-weight:300;
+}
+.verse-box{
+  background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.2);
+  border-left:3px solid var(--gold);
+  padding:clamp(18px,3vw,28px) clamp(20px,4vw,40px);
+  max-width:660px;margin:0 auto clamp(28px,5vw,48px);
+  text-align:left;position:relative;
+}
+.verse-box::before{content:'\201C';font-family:'Playfair Display',serif;font-size:3.5rem;color:rgba(201,168,76,.12);position:absolute;top:4px;left:12px;line-height:1;}
+.verse-box p{font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,2vw,1.1rem);font-style:italic;color:var(--gold-l);line-height:1.85;margin-bottom:10px;}
+.verse-box cite{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.38);}
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:clamp(12px,2vw,15px) clamp(24px,4vw,46px);background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-weight:700;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;transition:all var(--transition);}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:var(--shadow-gold);}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:clamp(12px,2vw,15px) clamp(24px,4vw,46px);border:1px solid rgba(201,168,76,.4);color:var(--gold-l);font-weight:600;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;transition:all var(--transition);}
+.btn-ghost:hover{background:rgba(201,168,76,.08);border-color:var(--gold);}
+
+/* scroll cue */
+.scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.28);font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;animation:bob 2.2s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(7px);}}
+.scroll-cue svg{width:18px;opacity:.4;}
+
+/* ═══════════════════════════════════════════
+   STATS BAR
+═══════════════════════════════════════════ */
+.stats-bar{background:linear-gradient(90deg,var(--gold),var(--gold-l) 50%,var(--gold));padding:clamp(14px,2.5vw,20px) var(--pad-x);}
+.stats-inner{max-width:var(--max-w);margin-inline:auto;display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap;gap:16px;}
+.s-item{text-align:center;min-width:80px;}
+.s-num{display:block;font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:900;color:var(--navy);line-height:1;}
+.s-lbl{display:block;font-size:.56rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(11,22,36,.6);margin-top:3px;}
+.s-sep{width:1px;height:36px;background:rgba(11,22,36,.15);}
+
+/* ═══════════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════════ */
+#about{background:var(--white);padding:clamp(60px,8vw,120px) var(--pad-x);}
+.about-wrap{max-width:var(--max-w);margin-inline:auto;display:grid;grid-template-columns:1fr 1.35fr;gap:clamp(32px,6vw,80px);align-items:start;}
+
+/* portrait card */
+.portrait-card{position:sticky;top:calc(var(--nav-h) + 20px);}
+.portrait-frame{
+  background:linear-gradient(145deg,var(--navy) 0%,var(--navy-2) 50%,var(--navy-3) 100%);
+  aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;margin-bottom:0;
+}
+.portrait-frame::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(45deg,rgba(201,168,76,.04) 0,rgba(201,168,76,.04) 1px,transparent 0,transparent 22px),
+              repeating-linear-gradient(-45deg,rgba(201,168,76,.04) 0,rgba(201,168,76,.04) 1px,transparent 0,transparent 22px);
+}
+.portrait-frame::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(201,168,76,.18) 0%,transparent 65%);}
+.portrait-inner{position:relative;z-index:1;text-align:center;padding:32px;}
+.portrait-inner .icon{font-size:clamp(3rem,8vw,5rem);line-height:1;filter:drop-shadow(0 0 24px rgba(201,168,76,.5));}
+.portrait-inner h3{font-family:'Playfair Display',serif;font-size:clamp(1.2rem,2.5vw,1.6rem);color:var(--gold);margin-top:16px;margin-bottom:6px;}
+.portrait-inner p{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.45);}
+.portrait-stats{display:grid;grid-template-columns:repeat(3,1fr);background:rgba(201,168,76,.08);border-top:1px solid rgba(201,168,76,.15);}
+.ps-item{padding:clamp(12px,2vw,18px) 8px;text-align:center;border-right:1px solid rgba(201,168,76,.12);}
+.ps-item:last-child{border-right:none;}
+.ps-num{display:block;font-family:'Playfair Display',serif;font-size:clamp(1.1rem,2vw,1.4rem);color:var(--gold);font-weight:900;}
+.ps-lbl{display:block;font-size:.52rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:3px;line-height:1.4;}
+
+/* bio */
+.bio h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.1rem);color:var(--navy);margin-bottom:6px;}
+.bio-role{font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:24px;}
+.bio p{color:#4B5563;line-height:1.95;font-size:clamp(.82rem,1.4vw,.9rem);margin-bottom:16px;font-weight:300;}
+.bio p strong{color:var(--navy);font-weight:600;}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px;}
+.pillar{padding:clamp(14px,2vw,20px);background:var(--cream);border:1px solid rgba(201,168,76,.18);border-top:3px solid var(--gold);transition:all var(--transition);}
+.pillar:hover{transform:translateY(-4px);box-shadow:var(--shadow-card);}
+.pillar-ico{font-size:1.5rem;margin-bottom:8px;}
+.pillar h4{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--navy);margin-bottom:5px;}
+.pillar p{font-size:.75rem;color:var(--muted);line-height:1.6;margin-bottom:0;}
+
+/* team */
+.team-wrap{max-width:var(--max-w);margin-inline:auto;margin-top:clamp(48px,7vw,88px);}
+.team-wrap h3{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,2.5vw,1.8rem);color:var(--navy);text-align:center;margin-bottom:6px;}
+.team-wrap .sub{text-align:center;color:var(--muted);font-size:.84rem;margin-bottom:clamp(24px,4vw,40px);}
+.team-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,2vw,20px);}
+.t-card{padding:clamp(18px,2.5vw,28px) clamp(12px,2vw,18px);background:var(--cream);border:1px solid rgba(201,168,76,.15);text-align:center;transition:all var(--transition);position:relative;overflow:hidden;}
+.t-card::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-l));transition:width var(--transition);}
+.t-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(201,168,76,.12);border-color:rgba(201,168,76,.4);}
+.t-card:hover::after{width:100%;}
+.t-ava{width:clamp(52px,8vw,70px);height:clamp(52px,8vw,70px);border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy-3));display:flex;align-items:center;justify-content:center;margin:0 auto clamp(10px,1.5vw,16px);font-size:clamp(1.3rem,2.5vw,1.9rem);border:2px solid rgba(201,168,76,.22);}
+.t-name{font-family:'Playfair Display',serif;font-size:clamp(.9rem,1.5vw,1rem);color:var(--navy);margin-bottom:4px;}
+.t-role{font-size:.58rem;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-bottom:10px;display:block;}
+.t-desc{font-size:.73rem;color:var(--muted);line-height:1.65;}
+
+/* ═══════════════════════════════════════════
+   PRODUCTS
+═══════════════════════════════════════════ */
+#products{background:var(--cream);padding:clamp(60px,8vw,120px) var(--pad-x);}
+.products-grid{max-width:var(--max-w);margin-inline:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,24px);}
+.p-card{background:var(--white);border:1px solid rgba(0,0,0,.06);overflow:hidden;transition:all var(--transition);}
+.p-card:hover{transform:translateY(-8px);box-shadow:0 20px 56px rgba(0,0,0,.12);}
+.p-img{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;font-size:clamp(2.5rem,5vw,4rem);position:relative;overflow:hidden;}
+.p-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.35) 0%,transparent 60%);}
+.bg-lawn{background:linear-gradient(145deg,#0d2918,#1a5233);}
+.bg-khaddar{background:linear-gradient(145deg,#1e1006,#4a2408);}
+.bg-silk{background:linear-gradient(145deg,#160820,#3a1060);}
+.bg-export{background:linear-gradient(145deg,var(--navy),var(--navy-3));}
+.p-body{padding:clamp(14px,2vw,20px);}
+.p-tag{font-size:.57rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:5px;}
+.p-name{font-family:'Playfair Display',serif;font-size:clamp(.9rem,1.8vw,1.05rem);color:var(--navy);margin-bottom:8px;}
+.p-price{font-family:'Playfair Display',serif;font-size:clamp(1rem,2vw,1.2rem);color:var(--gold);font-weight:700;}
+.p-price small{font-family:'DM Sans',sans-serif;font-size:.7rem;color:var(--muted);font-weight:400;}
+.p-btn{width:100%;margin-top:12px;padding:9px;background:var(--navy);color:var(--gold);font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;transition:all var(--transition);border:1px solid transparent;}
+.p-btn:hover{background:var(--gold);color:var(--navy);}
+.p-btn.sent{background:var(--green);color:#fff;}
+
+/* ═══════════════════════════════════════════
+   REVIEWS
+═══════════════════════════════════════════ */
+#reviews{
+  background:var(--navy);padding:clamp(60px,8vw,120px) var(--pad-x);
+  position:relative;overflow:hidden;
+}
+#reviews::before{
+  content:'';position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(90deg,rgba(201,168,76,.025) 0,rgba(201,168,76,.025) 1px,transparent 0,transparent 70px),
+    repeating-linear-gradient(0deg,rgba(201,168,76,.025) 0,rgba(201,168,76,.025) 1px,transparent 0,transparent 70px);
+}
+#reviews .section-head h2{color:var(--white);}
+.reviews-grid{max-width:var(--max-w);margin-inline:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,24px);}
+.r-card{
+  background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.16);
+  padding:clamp(20px,3vw,36px) clamp(16px,2.5vw,30px);
+  position:relative;transition:all var(--transition);
+}
+.r-card:hover{background:rgba(255,255,255,.07);border-color:rgba(201,168,76,.42);transform:translateY(-5px);box-shadow:0 20px 60px rgba(0,0,0,.35);}
+.r-card::before{content:'\201C';font-family:'Playfair Display',serif;font-size:4.5rem;color:rgba(201,168,76,.13);position:absolute;top:6px;right:18px;line-height:1;}
+.r-card.wide{grid-column:span 2;}
+.r-stars{color:var(--gold);font-size:.75rem;letter-spacing:.2em;margin-bottom:10px;}
+.r-chip{display:inline-block;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);padding:2px 10px;font-size:.56rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.r-text{color:rgba(255,255,255,.7);line-height:1.9;font-size:clamp(.78rem,1.3vw,.86rem);font-weight:300;margin-bottom:22px;}
+.r-author{display:flex;align-items:center;gap:14px;border-top:1px solid rgba(201,168,76,.1);padding-top:18px;}
+.r-ava{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-l));display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.r-name{font-family:'Playfair Display',serif;color:var(--white);font-size:.95rem;margin-bottom:2px;}
+.r-role{font-size:.58rem;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;}
+
+/* ═══════════════════════════════════════════
+   BUSINESS MODEL
+═══════════════════════════════════════════ */
+#business{background:var(--cream);padding:clamp(60px,8vw,120px) var(--pad-x);}
+.biz-grid{max-width:var(--max-w);margin-inline:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,24px);margin-bottom:clamp(40px,6vw,64px);}
+.biz-card{
+  background:var(--white);border:1px solid rgba(0,0,0,.06);
+  padding:clamp(24px,3.5vw,40px) clamp(18px,2.5vw,30px);
+  position:relative;overflow:hidden;transition:all var(--transition);
+}
+.biz-card:hover{transform:translateY(-7px);box-shadow:0 24px 64px rgba(0,0,0,.09);border-color:rgba(201,168,76,.35);}
+.biz-card::after{content:'';position:absolute;bottom:0;left:0;width:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-l));transition:width var(--transition);}
+.biz-card:hover::after{width:100%;}
+.biz-no{position:absolute;top:16px;right:20px;font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;color:rgba(201,168,76,.07);line-height:1;}
+.biz-ico{font-size:clamp(1.8rem,3vw,2.4rem);margin-bottom:16px;}
+.biz-card h3{font-family:'Playfair Display',serif;font-size:clamp(1rem,1.8vw,1.2rem);color:var(--navy);margin-bottom:12px;}
+.biz-card p{color:var(--muted);line-height:1.85;font-size:clamp(.76rem,1.3vw,.84rem);font-weight:300;}
+.biz-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;}
+.biz-tag{background:var(--cream);border:1px solid rgba(201,168,76,.25);padding:3px 9px;font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:600;}
+
+/* ICT banner */
+.ict-banner{
+  max-width:var(--max-w);margin-inline:auto;
+  background:var(--navy);padding:clamp(32px,5vw,64px);
+  display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,5vw,60px);align-items:center;
+}
+.ict-banner h3{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3vw,2rem);color:var(--white);margin-bottom:16px;}
+.ict-banner>div>p{color:rgba(255,255,255,.6);line-height:1.9;font-size:clamp(.78rem,1.3vw,.88rem);font-weight:300;}
+.ict-list{list-style:none;margin-top:24px;display:flex;flex-direction:column;gap:11px;}
+.ict-list li{display:flex;align-items:flex-start;gap:12px;color:rgba(255,255,255,.75);font-size:clamp(.76rem,1.2vw,.84rem);line-height:1.65;}
+.ict-list li::before{content:'◆';color:var(--gold);font-size:.5rem;margin-top:5px;flex-shrink:0;}
+.ict-boxes{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.ict-box{background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.15);padding:clamp(16px,2.5vw,24px) 14px;text-align:center;transition:all var(--transition);}
+.ict-box:hover{background:rgba(201,168,76,.14);}
+.ict-box .ico{font-size:clamp(1.5rem,2.5vw,2rem);margin-bottom:7px;}
+.ict-box .lbl{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-l);}
+
+/* ═══════════════════════════════════════════
+   DASHBOARD
+═══════════════════════════════════════════ */
+#dashboard{background:#060F1B;padding:clamp(60px,8vw,120px) var(--pad-x);}
+#dashboard .section-head h2{color:var(--white);}
+
+.kpi-row{max-width:var(--max-w);margin-inline:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,2vw,20px);margin-bottom:clamp(24px,4vw,40px);}
+.kpi{
+  background:rgba(255,255,255,.03);border:1px solid rgba(201,168,76,.14);
+  padding:clamp(16px,2.5vw,24px);text-align:center;position:relative;overflow:hidden;transition:all var(--transition);
+}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.kpi:hover{background:rgba(201,168,76,.05);border-color:rgba(201,168,76,.32);}
+.kpi-v{display:block;font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,2rem);color:var(--gold);font-weight:900;}
+.kpi-l{display:block;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.38);margin-top:4px;}
+.kpi-c{display:block;font-size:.68rem;color:var(--green);margin-top:5px;}
+
+.charts-grid{max-width:var(--max-w);margin-inline:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,2vw,28px);}
+.chart-card{background:rgba(255,255,255,.03);border:1px solid rgba(201,168,76,.12);padding:clamp(18px,3vw,32px);transition:border-color var(--transition);}
+.chart-card:hover{border-color:rgba(201,168,76,.3);}
+.chart-card.full{grid-column:span 2;}
+.c-tag{font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:5px;}
+.c-title{font-family:'Playfair Display',serif;font-size:clamp(.95rem,1.8vw,1.1rem);color:var(--white);margin-bottom:clamp(16px,2.5vw,26px);}
+
+/* bar */
+.bar-wrap-outer{display:flex;align-items:flex-end;justify-content:space-around;height:160px;border-bottom:1px solid rgba(255,255,255,.07);border-left:1px solid rgba(255,255,255,.07);padding:0 8px;gap:5px;}
+.bw{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;}
+.bar{width:100%;border-radius:2px 2px 0 0;background:linear-gradient(180deg,var(--gold-l),var(--gold));position:relative;animation:grow 1.4s ease both;transition:filter .2s;}
+.bar:hover{filter:brightness(1.3);}
+.bar-v{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:.58rem;color:var(--gold-l);white-space:nowrap;font-weight:600;}
+.bar-l{font-size:.58rem;color:rgba(255,255,255,.38);text-align:center;}
+@keyframes grow{from{height:0!important;}}
+
+/* donut */
+.donut-wrap{display:flex;align-items:center;gap:clamp(12px,2.5vw,28px);}
+.donut-leg{flex:1;}
+.leg-row{display:flex;align-items:center;gap:9px;margin-bottom:10px;}
+.leg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0;}
+.leg-lbl{font-size:.74rem;color:rgba(255,255,255,.7);}
+.leg-pct{font-size:.74rem;color:var(--gold);font-weight:600;margin-left:auto;}
+
+/* data table */
+.dt{width:100%;border-collapse:collapse;}
+.dt th{background:rgba(201,168,76,.12);color:var(--gold);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;padding:10px 12px;text-align:left;font-weight:600;}
+.dt td{padding:10px 12px;font-size:.78rem;color:rgba(255,255,255,.68);border-bottom:1px solid rgba(255,255,255,.04);}
+.dt tr:hover td{background:rgba(201,168,76,.04);}
+.up{color:var(--green);}
+.dn{color:var(--red);}
+
+/* ═══════════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════════ */
+#contact{background:var(--white);padding:clamp(60px,8vw,120px) var(--pad-x);}
+.contact-grid{max-width:var(--max-w);margin-inline:auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:start;}
+.ci h3{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,2.5vw,1.8rem);color:var(--navy);margin-bottom:12px;}
+.ci>p{color:var(--muted);line-height:1.9;font-size:clamp(.8rem,1.4vw,.88rem);margin-bottom:32px;font-weight:300;}
+.c-item{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px;}
+.c-ico{width:42px;height:42px;background:linear-gradient(135deg,var(--navy),var(--navy-3));display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;border:1px solid rgba(201,168,76,.18);}
+.c-lbl{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:3px;}
+.c-val{color:var(--navy);font-size:.86rem;line-height:1.6;}
+.student-box{background:var(--cream);border:1px solid rgba(201,168,76,.18);padding:clamp(24px,3.5vw,40px);}
+.student-box h3{font-family:'Playfair Display',serif;font-size:clamp(1.1rem,2vw,1.25rem);color:var(--navy);margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid var(--gold);}
+.s-row{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid rgba(201,168,76,.08);transition:transform .2s;}
+.s-row:last-child{border-bottom:none;}
+.s-row:hover{transform:translateX(4px);}
+.s-no{font-family:'Playfair Display',serif;font-size:1rem;color:rgba(201,168,76,.28);width:28px;flex-shrink:0;}
+.s-nm{font-weight:600;color:var(--navy);font-size:.86rem;}
+.s-rl{font-size:.6rem;letter-spacing:.15em;color:var(--gold);text-transform:uppercase;}
+.s-em{font-size:1.3rem;margin-left:auto;}
+.student-note{margin-top:22px;padding-top:16px;border-top:1px solid rgba(201,168,76,.12);text-align:center;}
+.student-note .tag{margin-bottom:6px;}
+.student-note p{font-size:.78rem;color:var(--muted);line-height:1.75;}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer{background:var(--navy);border-top:1px solid rgba(201,168,76,.14);}
+.footer-body{max-width:var(--max-w);margin-inline:auto;padding:clamp(40px,6vw,72px) var(--pad-x) clamp(24px,4vw,48px);display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:clamp(24px,4vw,60px);}
+.f-brand strong{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--gold);display:block;margin-bottom:4px;}
+.f-brand small{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.3);display:block;margin-bottom:14px;}
+.f-brand p{color:rgba(255,255,255,.42);font-size:.8rem;line-height:1.8;font-weight:300;}
+.f-col h5{font-size:.6rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.f-col ul{display:flex;flex-direction:column;gap:10px;}
+.f-col ul a{color:rgba(255,255,255,.42);font-size:.78rem;transition:color var(--transition);}
+.f-col ul a:hover{color:var(--gold);}
+.footer-bar{border-top:1px solid rgba(255,255,255,.05);padding:clamp(14px,2vw,20px) var(--pad-x);max-width:100%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.footer-bar p{color:rgba(255,255,255,.28);font-size:.68rem;}
+.socials{display:flex;gap:10px;}
+.soc{width:32px;height:32px;border-radius:50%;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.18);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:.8rem;cursor:pointer;transition:all var(--transition);}
+.soc:hover{background:rgba(201,168,76,.2);}
+
+/* ═══════════════════════════════════════════
+   FLOATING ELEMENTS
+═══════════════════════════════════════════ */
+.wa-btn{
+  position:fixed;bottom:clamp(20px,4vw,36px);right:clamp(16px,4vw,32px);
+  z-index:800;width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,#25D366,#128C7E);
+  display:flex;align-items:center;justify-content:center;font-size:1.5rem;
+  box-shadow:0 6px 28px rgba(37,211,102,.38);transition:all var(--transition);
+  animation:wpulse 2.8s ease-in-out infinite;
+}
+.wa-btn:hover{transform:scale(1.12);}
+@keyframes wpulse{0%,100%{box-shadow:0 6px 28px rgba(37,211,102,.38);}50%{box-shadow:0 6px 40px rgba(37,211,102,.6),0 0 0 10px rgba(37,211,102,.08);}}
+
+.top-btn{
+  position:fixed;bottom:clamp(20px,4vw,36px);left:clamp(16px,4vw,32px);
+  z-index:800;width:40px;height:40px;
+  background:rgba(11,22,36,.88);border:1px solid rgba(201,168,76,.28);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold);font-size:.9rem;cursor:pointer;transition:all var(--transition);
+  opacity:0;pointer-events:none;
+}
+.top-btn.show{opacity:1;pointer-events:all;}
+.top-btn:hover{background:rgba(201,168,76,.14);}
+
+/* fade-in animation */
+.fi{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease;}
+.fi.in{opacity:1;transform:translateY(0);}
+.fi.delay-1{transition-delay:.1s;}
+.fi.delay-2{transition-delay:.2s;}
+.fi.delay-3{transition-delay:.3s;}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE — TABLET (≤ 900px)
+═══════════════════════════════════════════ */
+@media(max-width:900px){
+  .nav-links,.nav-cta-wrap{display:none;}
+  .burger{display:flex;}
+  .drawer{display:flex;}
+
+  .about-wrap{grid-template-columns:1fr;}
+  .portrait-card{position:static;}
+  .portrait-frame{aspect-ratio:16/9;}
+  .pillars{grid-template-columns:1fr 1fr;}
+
+  .team-grid{grid-template-columns:repeat(3,1fr);}
+
+  .products-grid{grid-template-columns:repeat(2,1fr);}
+
+  .reviews-grid{grid-template-columns:1fr;}
+  .r-card.wide{grid-column:span 1;}
+
+  .biz-grid{grid-template-columns:1fr 1fr;}
+  .ict-banner{grid-template-columns:1fr;}
+
+  .kpi-row{grid-template-columns:repeat(2,1fr);}
+  .charts-grid{grid-template-columns:1fr;}
+  .chart-card.full{grid-column:span 1;}
+
+  .contact-grid{grid-template-columns:1fr;}
+
+  .footer-body{grid-template-columns:1fr 1fr;}
+
+  .stats-inner .s-sep{display:none;}
+
+  .s-item:nth-child(4),.s-item:nth-child(5){display:none;}
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE — MOBILE (≤ 560px)
+═══════════════════════════════════════════ */
+@media(max-width:560px){
+  :root{--nav-h:60px;}
+  .hero-title{font-size:clamp(2.4rem,11vw,3.4rem);}
+  .hero-btns{flex-direction:column;align-items:center;}
+  .btn-primary,.btn-ghost{width:100%;max-width:280px;justify-content:center;}
+
+  .portrait-frame{aspect-ratio:3/2;}
+  .pillars{grid-template-columns:1fr;}
+
+  .team-grid{grid-template-columns:1fr 1fr;}
+  .t-desc{display:none;}
+
+  .products-grid{grid-template-columns:1fr 1fr;}
+
+  .biz-grid{grid-template-columns:1fr;}
+  .kpi-row{grid-template-columns:1fr 1fr;}
+
+  .footer-body{grid-template-columns:1fr;}
+
+  .donut-wrap{flex-direction:column;}
+  .verse-box{padding:16px 18px 16px 22px;}
+
+  .stats-inner{gap:10px;}
+  .s-item:nth-child(4),.s-item:nth-child(5){display:none;}
+  .s-item:nth-child(3){display:none;}
+}
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+
+<!-- ════════════════ NAV ════════════════ -->
+<nav id="nav">
+  <div class="nav-logo" onclick="scrollTo(0,0)">
+    <strong>Al Ghani Fabrics Co.</strong>
+    <span>Est. in the Spirit of Excellence</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Collection</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#business">Business</a></li>
+    <li><a href="#dashboard">Dashboard</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="drawer" id="drawer">
+  <a href="#home" onclick="closeDrawer()">Home</a>
+  <a href="#about" onclick="closeDrawer()">About</a>
+  <a href="#products" onclick="closeDrawer()">Collection</a>
+  <a href="#reviews" onclick="closeDrawer()">Reviews</a>
+  <a href="#business" onclick="closeDrawer()">Business</a>
+  <a href="#dashboard" onclick="closeDrawer()">Dashboard</a>
+  <a href="#contact" onclick="closeDrawer()">Contact</a>
+</div>
+
+<!-- ════════════════ HERO ════════════════ -->
+<section id="home">
+  <div class="hero-pattern"></div>
+  <div class="hero-glow g1"></div>
+  <div class="hero-glow g2"></div>
+  <div class="hero-glow g3"></div>
+  <div class="hero-inner">
+    <div class="badge">✦ Lahore · Pakistan · Since 2024 ✦</div>
+    <h1 class="hero-title">Al <span class="g">Ghani</span><br>Fabrics Co.</h1>
+    <p class="hero-sub">Where Heritage Meets Excellence</p>
+    <div class="hero-divider">
+      <hr><small>◆ Inspired by Virtue ◆</small><hr>
+    </div>
+    <p class="hero-body">Al Ghani Fabrics Co. is a premier textile enterprise built on the timeless values of integrity, generosity, and craftsmanship — weaving not just fabric, but a legacy rooted in the noble character of <em>Hazrat Uthman ibn Affan (R.A.)</em>, the third Caliph of Islam.</p>
+    <div class="verse-box">
+      <p>"Do not let the adornment of this world deceive you — true wealth is in nobility of character, and true trade is that which benefits both seller and buyer."</p>
+      <cite>— Inspired by Hazrat Uthman ibn Affan (R.A.), Third Caliph of Islam</cite>
+    </div>
+    <div class="hero-btns">
+      <a href="#about" class="btn-primary">Discover Our Story</a>
+      <a href="#products" class="btn-ghost">View Collection</a>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ════════════ STATS BAR ════════════ -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="s-item"><span class="s-num" data-t="48">0</span><span class="s-lbl">PKR Million Revenue</span></div>
+    <div class="s-sep"></div>
+    <div class="s-item"><span class="s-num" data-t="34">0</span><span class="s-lbl">% Gross Margin</span></div>
+    <div class="s-sep"></div>
+    <div class="s-item"><span class="s-num" data-t="91">0</span><span class="s-lbl">% Satisfaction</span></div>
+    <div class="s-sep"></div>
+    <div class="s-item"><span class="s-num" data-t="5">0</span><span class="s-lbl">Channels</span></div>
+    <div class="s-sep"></div>
+    <div class="s-item"><span class="s-num" data-t="15">0</span><span class="s-lbl">% CSR Pledge</span></div>
+  </div>
+</div>
+
+<!-- ════════════ ABOUT ════════════ -->
+<section id="about">
+  <div class="section-head fi container">
+    <span class="tag">✦ Our Foundation</span>
+    <h2>The Sahabi Behind Our Vision</h2>
+    <div class="divider"><span></span><i></i><span></span></div>
+  </div>
+
+  <div class="about-wrap">
+    <div class="portrait-card fi">
+      <div class="portrait-frame">
+        <div class="portrait-inner">
+          <div class="icon">☪️</div>
+          <h3>Uthman ibn Affan</h3>
+          <p>رضي الله عنه · Third Caliph</p>
+        </div>
+      </div>
+      <div class="portrait-stats" style="background:var(--navy);">
+        <div class="ps-item"><span class="ps-num">2×</span><span class="ps-lbl">Son-in-Law ﷺ</span></div>
+        <div class="ps-item"><span class="ps-num">12</span><span class="ps-lbl">Years as Caliph</span></div>
+        <div class="ps-item"><span class="ps-num">∞</span><span class="ps-lbl">Legacy of Giving</span></div>
+      </div>
+    </div>
+
+    <div class="bio fi delay-1">
+      <h2>Hazrat Uthman ibn Affan (R.A.)</h2>
+      <span class="bio-role">Dhul-Nurayn · The Possessor of Two Lights</span>
+      <p>Hazrat Uthman ibn Affan (R.A.) was one of the closest companions of Prophet Muhammad ﷺ and the third Caliph of Islam. Born into the noble Umayyad clan, he was among the earliest converts to Islam, sacrificing immense wealth and social standing for his faith.</p>
+      <p>A vastly successful merchant — among the wealthiest in Makkah — yet his riches never corrupted his humility. He purchased the Well of Ruma and gifted it entirely to the Muslim community. During the Battle of Tabuk, he equipped one-third of the entire Muslim army at his own expense — 300 camels, 1,000 gold dinars, and full battle gear.</p>
+      <p>His Caliphate (644–656 CE) was a golden era of Islamic expansion. He commissioned the first standardized compilation of the Holy Quran — the Uthmani Mushaf — whose impact reverberates through every Muslim household to this day.</p>
+      <p><strong>At Al Ghani Fabrics Co., we are inspired by his model of ethical commerce</strong> — absolute integrity, community generosity, and excellence in every transaction.</p>
+      <div class="pillars">
+        <div class="pillar fi delay-1"><div class="pillar-ico">⚖️</div><h4>Integrity in Trade</h4><p>Every transaction conducted with full transparency and fairness.</p></div>
+        <div class="pillar fi delay-2"><div class="pillar-ico">🤝</div><h4>Generosity of Spirit</h4><p>15% of profits reinvested into community welfare programs.</p></div>
+        <div class="pillar fi delay-1"><div class="pillar-ico">📖</div><h4>Knowledge & Excellence</h4><p>Continuous learning embedded in every production process.</p></div>
+        <div class="pillar fi delay-2"><div class="pillar-ico">🌍</div><h4>Global Vision</h4><p>From Lahore to London — building Pakistan's textile legacy.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Team -->
+  <div class="team-wrap fi">
+    <h3>Our Team — The Weavers of This Vision</h3>
+    <p class="sub">Five dedicated individuals united by one mission of excellence and integrity.</p>
+    <div class="team-grid">
+      <div class="t-card fi delay-1"><div class="t-ava">👨‍💼</div><div class="t-name">Hassan</div><span class="t-role">Business Strategy</span><p class="t-desc">Led strategy framework, designed the overall company model, and integrated Islamic business principles with modern entrepreneurship.</p></div>
+      <div class="t-card fi delay-2"><div class="t-ava">📊</div><div class="t-name">Ahmad</div><span class="t-role">Data & Analytics</span><p class="t-desc">Built all financial dashboards, Excel models, and Power BI visualizations. Responsible for market analysis and revenue projections.</p></div>
+      <div class="t-card fi delay-3"><div class="t-ava">🎨</div><div class="t-name">Hooriya</div><span class="t-role">Creative & Branding</span><p class="t-desc">Crafted Al Ghani's visual identity, developed branding guidelines, and designed all marketing collateral and aesthetics.</p></div>
+      <div class="t-card fi delay-2"><div class="t-ava">💻</div><div class="t-name">Zeemal</div><span class="t-role">ICT & Digital</span><p class="t-desc">Managed e-commerce planning, digital outreach, website architecture, and ICT tool adoption for operations and supply chain.</p></div>
+      <div class="t-card fi delay-3"><div class="t-ava">📋</div><div class="t-name">Sadaf</div><span class="t-role">Research & Content</span><p class="t-desc">Researched Hazrat Uthman ibn Affan (R.A.), compiled Sahabi-inspired values, and authored all content modules and documentation.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ PRODUCTS ════════════ -->
+<section id="products">
+  <div class="section-head fi container">
+    <span class="tag">✦ Our Collection</span>
+    <h2>Premium Fabric Lines</h2>
+    <div class="divider"><span></span><i></i><span></span></div>
+  </div>
+  <div class="products-grid container">
+    <div class="p-card fi delay-1">
+      <div class="p-img bg-lawn">🌿</div>
+      <div class="p-body"><span class="p-tag">Bestseller · Spring/Summer</span><div class="p-name">Lawn Collection 2024</div><div class="p-price">PKR 2,500 <small>/ metre</small></div><button class="p-btn" onclick="enquire(this)">Enquire Now</button></div>
+    </div>
+    <div class="p-card fi delay-2">
+      <div class="p-img bg-khaddar">🍂</div>
+      <div class="p-body"><span class="p-tag">Heritage · Winter Special</span><div class="p-name">Khaddar Classic Range</div><div class="p-price">PKR 1,800 <small>/ metre</small></div><button class="p-btn" onclick="enquire(this)">Enquire Now</button></div>
+    </div>
+    <div class="p-card fi delay-3">
+      <div class="p-img bg-silk">✨</div>
+      <div class="p-body"><span class="p-tag">Luxury · Limited Edition</span><div class="p-name">Pure Silk Blends</div><div class="p-price">PKR 6,500 <small>/ metre</small></div><button class="p-btn" onclick="enquire(this)">Enquire Now</button></div>
+    </div>
+    <div class="p-card fi delay-2">
+      <div class="p-img bg-export">🌍</div>
+      <div class="p-body"><span class="p-tag">Export Grade · Certified</span><div class="p-name">Global Export Line</div><div class="p-price">PKR 3,200 <small>/ metre</small></div><button class="p-btn" onclick="enquire(this)">Enquire Now</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ REVIEWS ════════════ -->
+<section id="reviews">
+  <div class="section-head fi container">
+    <span class="tag" style="color:var(--gold-l)">✦ Student Reflections</span>
+    <h2>What We Learnt & How It Inspired Us</h2>
+    <div class="divider"><span></span><i style="background:var(--gold-l)"></i><span></span></div>
+  </div>
+  <div class="reviews-grid container">
+    <div class="r-card wide fi">
+      <div class="r-stars">★★★★★</div>
+      <span class="r-chip">Business Strategy · Leadership</span>
+      <p class="r-text">Working on Al Ghani Fabrics Co. was one of the most intellectually and spiritually enriching experiences of my academic life. I came in thinking this was a standard business project, but studying the life of Hazrat Uthman ibn Affan (R.A.) completely transformed how I view entrepreneurship. Learning that he was among the wealthiest merchants in Arabia — yet gave away entire fortunes without hesitation — showed me that true success is measured not by what you accumulate, but by what you contribute. As business strategy lead, I tried to embed this ethos into every layer of our company model. A business with strong moral foundations is not just ethically superior — it is strategically resilient. The most inspiring lesson? Generosity is not a weakness in business; it is the greatest competitive advantage.</p>
+      <div class="r-author"><div class="r-ava">👨‍💼</div><div><div class="r-name">Hassan</div><div class="r-role">Business Strategy Lead</div></div></div>
+    </div>
+    <div class="r-card fi delay-1">
+      <div class="r-stars">★★★★★</div>
+      <span class="r-chip">Data & Analytics</span>
+      <p class="r-text">As someone passionate about data and numbers, I wondered how a historical Sahabi could be relevant to modern analytics. But deep-diving into Uthman (R.A.)'s life answered that profoundly. He made data-driven decisions long before spreadsheets existed — assessing market needs, identifying supply gaps, allocating resources with extraordinary precision. Building the financial dashboards, I kept asking: would this satisfy the standard of meticulous accountability he maintained as Caliph? That mental benchmark elevated my work significantly. Transparent reporting isn't just good governance — it's a moral obligation. This project gave me a new mission statement: numbers in service of people, not profit alone.</p>
+      <div class="r-author"><div class="r-ava">📊</div><div><div class="r-name">Ahmad</div><div class="r-role">Data & Analytics Lead</div></div></div>
+    </div>
+    <div class="r-card fi delay-2">
+      <div class="r-stars">★★★★★</div>
+      <span class="r-chip">Branding · Creative Design</span>
+      <p class="r-text">Branding has always been my passion, but this project taught me that the most powerful brand is rooted in authentic values. Designing Al Ghani's identity inspired by Hazrat Uthman (R.A.), I was struck by how rich Islamic heritage is — geometric patterns, calligraphy, the interplay of gold and deep navy. More than aesthetics, Uthman (R.A.) embodied personal branding: his honesty, warmth, and dignity meant his name was synonymous with trust long before he became Caliph. That taught me the strongest brands are people, not logos. I want a career where my character is my greatest asset, just as his was.</p>
+      <div class="r-author"><div class="r-ava">🎨</div><div><div class="r-name">Hooriya</div><div class="r-role">Creative & Branding Lead</div></div></div>
+    </div>
+    <div class="r-card fi delay-1">
+      <div class="r-stars">★★★★★</div>
+      <span class="r-chip">ICT Integration</span>
+      <p class="r-text">Researching Hazrat Uthman ibn Affan (R.A.), I discovered something remarkable: the standardization of the Uthmani Mushaf was essentially the world's first information management project at scale. He identified a critical problem, assembled experts, established a rigorous validation process, and distributed the solution globally — exactly what information technology does today. It changed my perspective entirely: we are not just building tools, we are preserving knowledge and enabling human coordination at scale. Every platform I design for Al Ghani, from inventory to e-commerce, carries that same mission: accuracy, accessibility, and enduring value.</p>
+      <div class="r-author"><div class="r-ava">💻</div><div><div class="r-name">Zeemal</div><div class="r-role">ICT & Digital Lead</div></div></div>
+    </div>
+    <div class="r-card wide fi">
+      <div class="r-stars">★★★★★</div>
+      <span class="r-chip">Research & Content</span>
+      <p class="r-text">Spending weeks studying the life of Hazrat Uthman ibn Affan (R.A.) was a deeply moving experience. What struck me most was the consistency of his character across every role — merchant, husband, companion, governor, Caliph. He was never corrupted by wealth, power, or praise. He faced the hardest tests — including a tragic end — with patience and dignity that history rarely records. Translating his legacy into our business model felt like a sacred responsibility. I learnt that truly great research is not about collecting facts — it is about understanding a human soul well enough to be changed by it. I leave this project with a clearer moral compass and a deeper appreciation for how Islamic history is, in fact, a masterclass in ethical leadership and conscious enterprise.</p>
+      <div class="r-author"><div class="r-ava">📋</div><div><div class="r-name">Sadaf</div><div class="r-role">Research & Content Lead</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ BUSINESS ════════════ -->
+<section id="business">
+  <div class="section-head fi container">
+    <span class="tag">✦ Enterprise Architecture</span>
+    <h2>Our Business Model Today</h2>
+    <div class="divider"><span></span><i></i><span></span></div>
+  </div>
+  <div class="biz-grid container">
+    <div class="biz-card fi"><div class="biz-no">01</div><div class="biz-ico">🏭</div><h3>Manufacturing & Production</h3><p>Vertically integrated manufacturing of premium woven textiles, lawn, khaddar, and silk blends. Lean manufacturing principles with ethical labor practices — inspired by Uthman's (R.A.) model of fair, dignified trade.</p><div class="biz-tags"><span class="biz-tag">Woven Fabrics</span><span class="biz-tag">Lawn & Khaddar</span><span class="biz-tag">Silk Blends</span></div></div>
+    <div class="biz-card fi delay-1"><div class="biz-no">02</div><div class="biz-ico">🛒</div><h3>Retail & E-Commerce</h3><p>Multi-channel strategy combining flagship showrooms in Lahore and Faisalabad with a fully operational e-commerce platform. Domestic and international clients served with real-time inventory and AI-powered recommendations.</p><div class="biz-tags"><span class="biz-tag">Online Store</span><span class="biz-tag">Showrooms</span><span class="biz-tag">B2B Portal</span></div></div>
+    <div class="biz-card fi delay-2"><div class="biz-no">03</div><div class="biz-ico">🌍</div><h3>Export & Global Trade</h3><p>Building on Pakistan's $19B+ textile export foundation, Al Ghani targets UAE, UK, EU, and North America. Ethical sourcing certifications and Halal compliance documentation open doors to premium global buyers.</p><div class="biz-tags"><span class="biz-tag">UAE</span><span class="biz-tag">UK & EU</span><span class="biz-tag">North America</span></div></div>
+    <div class="biz-card fi"><div class="biz-no">04</div><div class="biz-ico">📦</div><h3>Supply Chain Management</h3><p>End-to-end visibility using ERP integration, IoT-enabled warehouse tracking, and blockchain-based provenance certification. Every roll of fabric traced from raw cotton field to finished product.</p><div class="biz-tags"><span class="biz-tag">ERP Systems</span><span class="biz-tag">IoT Tracking</span><span class="biz-tag">Blockchain</span></div></div>
+    <div class="biz-card fi delay-1"><div class="biz-no">05</div><div class="biz-ico">💰</div><h3>Ethical Finance Model</h3><p>Shariah-compliant financing through Murabaha and Musharakah structures, inspired by Uthman's (R.A.) rejection of interest-based transactions. Partnership with Islamic banking institutions ensures alignment with our values.</p><div class="biz-tags"><span class="biz-tag">Murabaha</span><span class="biz-tag">Musharakah</span><span class="biz-tag">Halal Finance</span></div></div>
+    <div class="biz-card fi delay-2"><div class="biz-no">06</div><div class="biz-ico">🤝</div><h3>Community & CSR</h3><p>15% of net profit committed to community welfare — vocational training for women, interest-free micro-loans for artisans, and Zakat disbursement through verified charitable channels. Embedded business principle, not philanthropy.</p><div class="biz-tags"><span class="biz-tag">Women Empowerment</span><span class="biz-tag">Micro-Finance</span><span class="biz-tag">Zakat Program</span></div></div>
+  </div>
+
+  <!-- ICT -->
+  <div class="ict-banner fi container">
+    <div>
+      <h3>ICT Integration at Al Ghani Fabrics</h3>
+      <p>Technology is an enabler of our values — every ICT solution serves the mission of more transparent, efficient, and ethical business operations.</p>
+      <ul class="ict-list">
+        <li><strong>ERP (SAP / Odoo):</strong> Unified resource planning connecting inventory, HR, accounting, and procurement in real time.</li>
+        <li><strong>E-Commerce:</strong> Shopify with Urdu localization, AI filtering, integrated JazzCash & Stripe payments.</li>
+        <li><strong>Business Intelligence:</strong> Microsoft Power BI dashboards delivering real-time KPIs to leadership.</li>
+        <li><strong>CRM System:</strong> HubSpot managing client relationships and automating B2B follow-up communications.</li>
+        <li><strong>Digital Marketing:</strong> Google Analytics, Meta Business Suite, and WhatsApp Business API.</li>
+        <li><strong>Cloud Infrastructure:</strong> Microsoft Azure with automated backups and GDPR-compliant data handling.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="ict-boxes">
+        <div class="ict-box"><div class="ico">⚙️</div><div class="lbl">ERP System</div></div>
+        <div class="ict-box"><div class="ico">🛍️</div><div class="lbl">E-Commerce</div></div>
+        <div class="ict-box"><div class="ico">📈</div><div class="lbl">Power BI</div></div>
+        <div class="ict-box"><div class="ico">☁️</div><div class="lbl">Cloud & CRM</div></div>
+      </div>
+      <div style="text-align:center;margin-top:20px;padding-top:16px;border-top:1px solid rgba(201,168,76,.12);">
+        <div style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--gold);margin-bottom:7px;">Sector Application</div>
+        <div style="font-size:.76rem;color:rgba(255,255,255,.48);line-height:1.9;">Textile Manufacturing · Retail & Distribution<br>Export Trade · Islamic Finance · HR & CRM</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ DASHBOARD ════════════ -->
+<section id="dashboard">
+  <div class="section-head fi container">
+    <span class="tag" style="color:var(--gold-l)">✦ Analytics & Intelligence</span>
+    <h2>Business Dashboard & Analysis</h2>
+    <div class="divider"><span></span><i style="background:var(--gold-l)"></i><span></span></div>
+  </div>
+
+  <div class="kpi-row fi container">
+    <div class="kpi"><span class="kpi-v">PKR 48M</span><span class="kpi-l">Annual Revenue</span><span class="kpi-c">↑ +27% YoY</span></div>
+    <div class="kpi"><span class="kpi-v">34%</span><span class="kpi-l">Gross Margin</span><span class="kpi-c">↑ +10% vs Industry</span></div>
+    <div class="kpi"><span class="kpi-v">91%</span><span class="kpi-l">Customer Satisfaction</span><span class="kpi-c">↑ vs 74% Industry Avg</span></div>
+    <div class="kpi"><span class="kpi-v">15%</span><span class="kpi-l">CSR Commitment</span><span class="kpi-c">↑ 2.5× Industry Norm</span></div>
+  </div>
+
+  <div class="charts-grid container">
+    <!-- Bar -->
+    <div class="chart-card fi">
+      <span class="c-tag">Revenue Analysis · Excel Model</span>
+      <div class="c-title">Monthly Revenue Projection (PKR Millions)</div>
+      <div class="bar-wrap-outer">
+        <div class="bw"><div class="bar" style="height:54%;animation-delay:.05s"><span class="bar-v">2.8M</span></div><div class="bar-l">Jan</div></div>
+        <div class="bw"><div class="bar" style="height:62%;animation-delay:.1s"><span class="bar-v">3.2M</span></div><div class="bar-l">Feb</div></div>
+        <div class="bw"><div class="bar" style="height:70%;animation-delay:.15s"><span class="bar-v">3.6M</span></div><div class="bar-l">Mar</div></div>
+        <div class="bw"><div class="bar" style="height:82%;animation-delay:.2s;background:linear-gradient(180deg,#E8C97A,#C9A84C)"><span class="bar-v">4.2M</span></div><div class="bar-l">Apr</div></div>
+        <div class="bw"><div class="bar" style="height:95%;animation-delay:.25s;background:linear-gradient(180deg,#fff,#E8C97A)"><span class="bar-v">4.9M</span></div><div class="bar-l">May</div></div>
+        <div class="bw"><div class="bar" style="height:76%;animation-delay:.3s"><span class="bar-v">3.9M</span></div><div class="bar-l">Jun</div></div>
+        <div class="bw"><div class="bar" style="height:60%;animation-delay:.35s"><span class="bar-v">3.1M</span></div><div class="bar-l">Jul</div></div>
+        <div class="bw"><div class="bar" style="height:68%;animation-delay:.4s"><span class="bar-v">3.5M</span></div><div class="bar-l">Aug</div></div>
+        <div class="bw"><div class="bar" style="height:72%;animation-delay:.45s"><span class="bar-v">3.7M</span></div><div class="bar-l">Sep</div></div>
+        <div class="bw"><div class="bar" style="height:85%;animation-delay:.5s"><span class="bar-v">4.4M</span></div><div class="bar-l">Oct</div></div>
+        <div class="bw"><div class="bar" style="height:90%;animation-delay:.55s"><span class="bar-v">4.6M</span></div><div class="bar-l">Nov</div></div>
+        <div class="bw"><div class="bar" style="height:100%;animation-delay:.6s;background:linear-gradient(180deg,#fff,#C9A84C)"><span class="bar-v">5.1M</span></div><div class="bar-l">Dec</div></div>
+      </div>
+    </div>
+
+    <!-- Donut -->
+    <div class="chart-card fi delay-1">
+      <span class="c-tag">Product Mix · Power BI</span>
+      <div class="c-title">Sales Distribution by Product Line</div>
+      <div class="donut-wrap">
+        <svg viewBox="0 0 200 200" width="clamp(130px,20vw,175px)" height="clamp(130px,20vw,175px)" style="flex-shrink:0">
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#060F1B" stroke-width="40"/>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#C9A84C" stroke-width="40" stroke-dasharray="176 324" stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#E8C97A" stroke-width="40" stroke-dasharray="126 374" stroke-dashoffset="-176" transform="rotate(-90 100 100)"/>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#8B1A2B" stroke-width="40" stroke-dasharray="101 399" stroke-dashoffset="-302" transform="rotate(-90 100 100)"/>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#243B55" stroke-width="40" stroke-dasharray="60 440" stroke-dashoffset="-403" transform="rotate(-90 100 100)"/>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#374151" stroke-width="40" stroke-dasharray="40 460" stroke-dashoffset="-463" transform="rotate(-90 100 100)"/>
+          <text x="100" y="95" text-anchor="middle" fill="white" font-size="14" font-family="Playfair Display" font-weight="bold">48M</text>
+          <text x="100" y="110" text-anchor="middle" fill="rgba(255,255,255,.42)" font-size="8" font-family="DM Sans">PKR Revenue</text>
+        </svg>
+        <div class="donut-leg">
+          <div class="leg-row"><div class="leg-dot" style="background:#C9A84C"></div><span class="leg-lbl">Lawn Collection</span><span class="leg-pct">35%</span></div>
+          <div class="leg-row"><div class="leg-dot" style="background:#E8C97A"></div><span class="leg-lbl">Khaddar Fabrics</span><span class="leg-pct">25%</span></div>
+          <div class="leg-row"><div class="leg-dot" style="background:#8B1A2B"></div><span class="leg-lbl">Silk Blends</span><span class="leg-pct">20%</span></div>
+          <div class="leg-row"><div class="leg-dot" style="background:#243B55"></div><span class="leg-lbl">Export Orders</span><span class="leg-pct">12%</span></div>
+          <div class="leg-row"><div class="leg-dot" style="background:#374151"></div><span class="leg-lbl">Other Products</span><span class="leg-pct">8%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Line -->
+    <div class="chart-card fi">
+      <span class="c-tag">Growth Trajectory · Excel</span>
+      <div class="c-title">5-Year Revenue Growth Forecast</div>
+      <svg viewBox="0 0 500 200" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C9A84C" stop-opacity=".35"/><stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/></linearGradient></defs>
+        <line x1="40" y1="20" x2="480" y2="20" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+        <line x1="40" y1="60" x2="480" y2="60" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+        <line x1="40" y1="100" x2="480" y2="100" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+        <line x1="40" y1="140" x2="480" y2="140" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+        <line x1="40" y1="180" x2="480" y2="180" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+        <text x="32" y="184" fill="rgba(255,255,255,.32)" font-size="9" text-anchor="end" font-family="DM Sans">20M</text>
+        <text x="32" y="144" fill="rgba(255,255,255,.32)" font-size="9" text-anchor="end" font-family="DM Sans">35M</text>
+        <text x="32" y="104" fill="rgba(255,255,255,.32)" font-size="9" text-anchor="end" font-family="DM Sans">50M</text>
+        <text x="32" y="64" fill="rgba(255,255,255,.32)" font-size="9" text-anchor="end" font-family="DM Sans">65M</text>
+        <text x="32" y="24" fill="rgba(255,255,255,.32)" font-size="9" text-anchor="end" font-family="DM Sans">80M</text>
+        <path d="M60,165 L170,140 L280,110 L390,70 L460,30 L460,180 L60,180 Z" fill="url(#lg)"/>
+        <path d="M60,165 L170,140 L280,110 L390,70 L460,30" fill="none" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="60" cy="165" r="5" fill="#C9A84C"/>
+        <circle cx="170" cy="140" r="5" fill="#C9A84C"/>
+        <circle cx="280" cy="110" r="5" fill="#C9A84C"/>
+        <circle cx="390" cy="70" r="5" fill="#E8C97A"/>
+        <circle cx="460" cy="30" r="7" fill="#fff" stroke="#C9A84C" stroke-width="2"/>
+        <text x="60" y="198" fill="rgba(255,255,255,.38)" font-size="9" text-anchor="middle" font-family="DM Sans">2024</text>
+        <text x="170" y="198" fill="rgba(255,255,255,.38)" font-size="9" text-anchor="middle" font-family="DM Sans">2025</text>
+        <text x="280" y="198" fill="rgba(255,255,255,.38)" font-size="9" text-anchor="middle" font-family="DM Sans">2026</text>
+        <text x="390" y="198" fill="rgba(255,255,255,.38)" font-size="9" text-anchor="middle" font-family="DM Sans">2027</text>
+        <text x="460" y="198" fill="rgba(255,255,255,.38)" font-size="9" text-anchor="middle" font-family="DM Sans">2028</text>
+        <text x="60" y="155" fill="rgba(201,168,76,.85)" font-size="8" text-anchor="middle">25M</text>
+        <text x="170" y="130" fill="rgba(201,168,76,.85)" font-size="8" text-anchor="middle">35M</text>
+        <text x="280" y="100" fill="rgba(201,168,76,.85)" font-size="8" text-anchor="middle">48M</text>
+        <text x="390" y="60" fill="rgba(201,168,76,.85)" font-size="8" text-anchor="middle">63M</text>
+        <text x="460" y="20" fill="white" font-size="9" text-anchor="middle" font-weight="bold">80M</text>
+      </svg>
+    </div>
+
+    <!-- Table -->
+    <div class="chart-card fi delay-1">
+      <span class="c-tag">Product Performance · Power BI</span>
+      <div class="c-title">Quarterly Sales by Category (PKR '000)</div>
+      <table class="dt">
+        <thead><tr><th>Product Line</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Trend</th></tr></thead>
+        <tbody>
+          <tr><td>Lawn Collection</td><td>2,940</td><td>4,830</td><td>3,210</td><td><span class="up">↑ +22%</span></td></tr>
+          <tr><td>Khaddar Fabrics</td><td>1,820</td><td>2,200</td><td>3,100</td><td><span class="up">↑ +41%</span></td></tr>
+          <tr><td>Silk Blends</td><td>1,560</td><td>1,790</td><td>1,650</td><td><span class="up">↑ +6%</span></td></tr>
+          <tr><td>Export Orders</td><td>980</td><td>1,320</td><td>1,580</td><td><span class="up">↑ +61%</span></td></tr>
+          <tr><td>Other Products</td><td>520</td><td>480</td><td>430</td><td><span class="dn">↓ -17%</span></td></tr>
+          <tr><td style="color:var(--gold-l);font-weight:600">Total</td><td style="color:var(--gold-l);font-weight:600">7,820</td><td style="color:var(--gold-l);font-weight:600">10,620</td><td style="color:var(--gold-l);font-weight:600">9,970</td><td><span class="up">↑ +27%</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Full width benchmark -->
+    <div class="chart-card full fi">
+      <span class="c-tag">Competitive Benchmarking · Power BI</span>
+      <div class="c-title">Al Ghani vs Industry Average — Key Performance Indicators</div>
+      <svg viewBox="0 0 1000 220" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ag" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#C9A84C"/><stop offset="100%" stop-color="#E8C97A"/></linearGradient>
+          <linearGradient id="ind" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#243B55"/><stop offset="100%" stop-color="#4B5563"/></linearGradient>
+        </defs>
+        <text x="10" y="35" fill="rgba(255,255,255,.6)" font-size="11" font-family="DM Sans">Profit Margin</text>
+        <rect x="170" y="22" width="340" height="18" rx="2" fill="url(#ag)"/><rect x="170" y="22" width="240" height="18" rx="2" fill="url(#ind)" opacity=".5"/>
+        <text x="518" y="35" fill="#C9A84C" font-size="11" font-family="DM Sans" font-weight="bold">34%</text><text x="420" y="35" fill="rgba(255,255,255,.3)" font-size="10" font-family="DM Sans">Ind: 24%</text>
+        <text x="10" y="75" fill="rgba(255,255,255,.6)" font-size="11" font-family="DM Sans">Customer Satisfaction</text>
+        <rect x="170" y="62" width="380" height="18" rx="2" fill="url(#ag)"/><rect x="170" y="62" width="290" height="18" rx="2" fill="url(#ind)" opacity=".5"/>
+        <text x="558" y="75" fill="#C9A84C" font-size="11" font-family="DM Sans" font-weight="bold">91%</text><text x="468" y="75" fill="rgba(255,255,255,.3)" font-size="10" font-family="DM Sans">Ind: 74%</text>
+        <text x="10" y="115" fill="rgba(255,255,255,.6)" font-size="11" font-family="DM Sans">Export Growth YoY</text>
+        <rect x="170" y="102" width="310" height="18" rx="2" fill="url(#ag)"/><rect x="170" y="102" width="190" height="18" rx="2" fill="url(#ind)" opacity=".5"/>
+        <text x="488" y="115" fill="#C9A84C" font-size="11" font-family="DM Sans" font-weight="bold">61%</text><text x="368" y="115" fill="rgba(255,255,255,.3)" font-size="10" font-family="DM Sans">Ind: 38%</text>
+        <text x="10" y="155" fill="rgba(255,255,255,.6)" font-size="11" font-family="DM Sans">CSR Investment</text>
+        <rect x="170" y="142" width="150" height="18" rx="2" fill="url(#ag)"/><rect x="170" y="142" width="60" height="18" rx="2" fill="url(#ind)" opacity=".5"/>
+        <text x="328" y="155" fill="#C9A84C" font-size="11" font-family="DM Sans" font-weight="bold">15%</text><text x="238" y="155" fill="rgba(255,255,255,.3)" font-size="10" font-family="DM Sans">Ind: 6%</text>
+        <text x="10" y="195" fill="rgba(255,255,255,.6)" font-size="11" font-family="DM Sans">Digital Adoption</text>
+        <rect x="170" y="182" width="420" height="18" rx="2" fill="url(#ag)"/><rect x="170" y="182" width="240" height="18" rx="2" fill="url(#ind)" opacity=".5"/>
+        <text x="598" y="195" fill="#C9A84C" font-size="11" font-family="DM Sans" font-weight="bold">84%</text><text x="418" y="195" fill="rgba(255,255,255,.3)" font-size="10" font-family="DM Sans">Ind: 48%</text>
+        <rect x="700" y="92" width="12" height="12" rx="2" fill="url(#ag)"/><text x="718" y="103" fill="rgba(255,255,255,.7)" font-size="11" font-family="DM Sans">Al Ghani Fabrics Co.</text>
+        <rect x="700" y="115" width="12" height="12" rx="2" fill="url(#ind)" opacity=".8"/><text x="718" y="126" fill="rgba(255,255,255,.4)" font-size="11" font-family="DM Sans">Industry Average</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ CONTACT ════════════ -->
+<section id="contact">
+  <div class="section-head fi container">
+    <span class="tag">✦ Reach Out</span>
+    <h2>Contact & Student Directory</h2>
+    <div class="divider"><span></span><i></i><span></span></div>
+  </div>
+  <div class="contact-grid container">
+    <div class="ci fi">
+      <h3>Get in Touch with Al Ghani Fabrics Co.</h3>
+      <p>Whether you're a buyer, investor, or simply inspired by our mission, we'd love to connect. Our team is rooted in values of openness and hospitality — reflecting the character of our Sahabi inspiration.</p>
+      <div class="c-item"><div class="c-ico">🏢</div><div><div class="c-lbl">Head Office</div><div class="c-val">Al Ghani Fabrics Co., Faisalabad Textile City,<br>Punjab, Pakistan</div></div></div>
+      <div class="c-item"><div class="c-ico">📧</div><div><div class="c-lbl">Email</div><div class="c-val">info@alghani-fabrics.pk</div></div></div>
+      <div class="c-item"><div class="c-ico">📱</div><div><div class="c-lbl">WhatsApp Business</div><div class="c-val">+92 300 0000000</div></div></div>
+      <div class="c-item"><div class="c-ico">🌐</div><div><div class="c-lbl">Website</div><div class="c-val">www.alghani-fabrics.pk</div></div></div>
+      <div class="c-item"><div class="c-ico">🕌</div><div><div class="c-lbl">Business Hours</div><div class="c-val">Mon – Sat: 9:00 AM – 6:00 PM PKT<br>Closed Fridays 12:30 – 2:00 PM (Jumu'ah)</div></div></div>
+    </div>
+    <div class="student-box fi delay-1">
+      <h3>Project Team — Student Directory</h3>
+      <div class="s-row"><div class="s-no">01</div><div><div class="s-nm">Hassan</div><div class="s-rl">Business Strategy Lead</div></div><div class="s-em">👨‍💼</div></div>
+      <div class="s-row"><div class="s-no">02</div><div><div class="s-nm">Ahmad</div><div class="s-rl">Data & Analytics Lead</div></div><div class="s-em">📊</div></div>
+      <div class="s-row"><div class="s-no">03</div><div><div class="s-nm">Hooriya</div><div class="s-rl">Creative & Branding Lead</div></div><div class="s-em">🎨</div></div>
+      <div class="s-row"><div class="s-no">04</div><div><div class="s-nm">Zeemal</div><div class="s-rl">ICT & Digital Lead</div></div><div class="s-em">💻</div></div>
+      <div class="s-row"><div class="s-no">05</div><div><div class="s-nm">Sadaf</div><div class="s-rl">Research & Content Lead</div></div><div class="s-em">📋</div></div>
+      <div class="student-note"><span class="tag" style="margin-bottom:8px;display:block;">Academic Project</span><p>Developed as part of a Business & ICT academic project. All business data is illustrative and modeled for educational purposes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer>
+  <div class="footer-body">
+    <div class="f-brand">
+      <strong>Al Ghani Fabrics Co.</strong>
+      <small>Inspired by Hazrat Uthman ibn Affan (R.A.)</small>
+      <p>A premier textile enterprise built on integrity, generosity, and excellence — weaving heritage into every thread since 2024.</p>
+    </div>
+    <div class="f-col">
+      <h5>Navigation</h5>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About & Sahabi</a></li>
+        <li><a href="#products">Our Collection</a></li>
+        <li><a href="#reviews">Student Reviews</a></li>
+        <li><a href="#business">Business Model</a></li>
+        <li><a href="#dashboard">Dashboard</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="#">info@alghani-fabrics.pk</a></li>
+        <li><a href="#">+92 300 0000000</a></li>
+        <li><a href="#">Faisalabad, Punjab, PK</a></li>
+        <li><a href="#">Mon–Sat: 9AM – 6PM PKT</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <p>© 2024 Al Ghani Fabrics Co. · All Rights Reserved · Built with Vision & Values</p>
+    <div class="socials">
+      <div class="soc">📘</div>
+      <div class="soc">📸</div>
+      <div class="soc">💼</div>
+      <div class="soc">🐦</div>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating -->
+<div class="wa-btn" title="WhatsApp">💬</div>
+<div class="top-btn" id="topBtn" onclick="scrollTo({top:0,behavior:'smooth'})">▲</div>
+
+<!-- ════════════ SCRIPTS ════════════ -->
+<script>
+// Progress bar
+window.addEventListener('scroll',()=>{
+  const d=document.documentElement;
+  document.getElementById('prog').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%';
+  document.getElementById('topBtn').classList.toggle('show',d.scrollTop>500);
+  // Active nav
+  const secs=[...document.querySelectorAll('section[id]')];
+  let cur='';
+  secs.forEach(s=>{if(d.scrollTop>=s.offsetTop-90)cur=s.id;});
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+});
+
+// Burger / drawer
+const burger=document.getElementById('burger'),drawer=document.getElementById('drawer');
+burger.addEventListener('click',()=>{burger.classList.toggle('open');drawer.classList.toggle('open');});
+function closeDrawer(){burger.classList.remove('open');drawer.classList.remove('open');}
+
+// Fade-in observer
+new IntersectionObserver((entries)=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.1})
+  .observe||0;
+const io=new IntersectionObserver((entries)=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.1});
+document.querySelectorAll('.fi').forEach(el=>io.observe(el));
+
+// Counter animation
+const cio=new IntersectionObserver((entries)=>entries.forEach(e=>{
+  if(e.isIntersecting){
+    const el=e.target,t=+el.dataset.t;
+    let n=0;const step=Math.ceil(t/60);
+    const id=setInterval(()=>{n=Math.min(n+step,t);el.textContent=n;if(n>=t)clearInterval(id);},25);
+    cio.unobserve(el);
+  }
+}),{threshold:.6});
+document.querySelectorAll('.s-num[data-t]').forEach(el=>cio.observe(el));
+
+// Product enquire
+function enquire(btn){
+  btn.textContent='✓ Sent!';btn.classList.add('sent');
+  setTimeout(()=>{btn.textContent='Enquire Now';btn.classList.remove('sent');},2200);
+}
+</script>
+</body>
+</html>
